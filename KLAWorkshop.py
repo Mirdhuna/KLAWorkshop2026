@@ -16,38 +16,33 @@ def generating_hexagons(x0,y0,s,h):
     return center,vertices
 
 def process_care_area(area, side):
-    x_l,y_l,h,w = area
+    x_l,y_l,w,h = area
     x_h= x_l + w
     y_h= y_l + h
     hexagons=[]
-    total_area=h*w
     # Hexagon dimensions and grid spacing
-    H=math.sqrt(3) * side
+    H=math.sqrt(3) * side/2
     W=2 *side
     del_x= 1.5* side
-    del_y= (math.sqrt(3)*side)  # vertical center-to-center spacing for flat-topped hexagons
+    del_y= H*2  # vertical center-to-center spacing for flat-topped hexagons
 
     #generting the hexagons and the center
     x0=x_l
-    y0=y_l    
-    center,vertices=generating_hexagons(x0,y0,side,h)
+    #center,vertices=generating_hexagons(x0,y0,side,h)
     col=0
-    vertices
+    vertices=[]
+
     while (x0 - 0.5 * side) < x_h:
-        y_offset=h if col%2==1 else 0
-        y0=y_l-y_offset
-        while y0<y_l:
-            center, v = generating_hexagons(x0, y0, side, h)
+        y_offset=y_l-H if col%2==1 else 0
+        y0=y_offset
+        while y0<y_h:
+            center, v = generating_hexagons(x0, y0, side, H)
             vertices.append(v)
             hexagons.append(center)
             y0 += del_y
-
         x0 += del_x
-        col += 1    
-    num_of_hexa=len(hexagons)
-
+        col += 1
     return hexagons
-
 
 with open("Milestone1_input.json", "r") as f:
   data = json.load(f)
@@ -57,11 +52,12 @@ for test in data:
   a=test["side"]
   for area in test["care_areas"]:
     hexa=process_care_area(area, a)
-    new_arr.append(hexa)
+    formatted = [[f"{val:.6f}" for val in row] for row in hexa]
+    new_arr.append(formatted)
 print(new_arr)
 
 
 with open("output.json","w") as file:
-   file.write(new_arr)
+   json.dump(new_arr,file)
 
 
