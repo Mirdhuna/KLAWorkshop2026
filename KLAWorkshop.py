@@ -33,7 +33,7 @@ def process_care_area(area, side):
     vertices=[]
 
     while (x0 - 0.5 * side) < x_h:
-        y_offset=y_l-H if col%2==1 else 0
+        y_offset=y_l-H if col%2==1 else y_l
         y0=y_offset
         while y0<y_h:
             center, v = generating_hexagons(x0, y0, side, H)
