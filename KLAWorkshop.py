@@ -19,7 +19,8 @@ def process_care_area(area, side):
     x_l,y_l,h,w = area
     x_h= x_l + w
     y_h= y_l + h
-
+    hexagons=[]
+    total_area=h*w
     # Hexagon dimensions and grid spacing
     H=math.sqrt(3) * side
     W=2 *side
@@ -30,15 +31,37 @@ def process_care_area(area, side):
     x0=x_l
     y0=y_l    
     center,vertices=generating_hexagons(x0,y0,side,h)
-    
+    col=0
+    vertices
+    while (x0 - 0.5 * side) < x_h:
+        y_offset=h if col%2==1 else 0
+        y0=y_l-y_offset
+        while y0<y_l:
+            center, v = generating_hexagons(x0, y0, side, h)
+            vertices.append(v)
+            hexagons.append(center)
+            y0 += del_y
 
+        x0 += del_x
+        col += 1    
+    num_of_hexa=len(hexagons)
 
+    return hexagons
 
 
 with open("Milestone1_input.json", "r") as f:
   data = json.load(f)
 
+new_arr=[]
 for test in data:
   a=test["side"]
   for area in test["care_areas"]:
-    process_care_area(area, a)
+    hexa=process_care_area(area, a)
+    new_arr.append(hexa)
+print(new_arr)
+
+
+with open("output.json","w") as file:
+   file.write(new_arr)
+
+
