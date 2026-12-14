@@ -32,6 +32,8 @@ def process_care_area(area, side):
     col=0
     vertices=[]
 
+    x0=0
+
     while (x0 - 0.5 * side) < x_h:
         y_offset=y_l-H if col%2==1 else y_l
         y0=y_offset
@@ -46,7 +48,7 @@ def process_care_area(area, side):
 
 with open("Milestone1_input.json", "r") as f:
   data = json.load(f)
-
+final=[]
 new_arr=[]
 for test in data:
   a=test["side"]
@@ -54,7 +56,8 @@ for test in data:
     hexa=process_care_area(area, a)
     formatted = [[f"{val:.6f}" for val in row] for row in hexa]
     new_arr.append(formatted)
-print(new_arr)
+  final.append(new_arr)
+print(final)
 
 
 with open("output.json","w") as file:
